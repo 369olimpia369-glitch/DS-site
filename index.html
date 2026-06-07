@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DS Engineering | Automatización de IA para Empresas Griegas</title>
+    <meta name="description" content="Automatiza tu burocracia con AI Agents. myDATA, TAXISnet, EFKA - 24/7, sin errores.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563EB; /* Azul Corporativo */
+            --primary-dark: #1D4ED8;
+            --secondary: #0F172A; /* Texto Oscuro */
+            --accent: #3B82F6;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --text-gray: #64748B;
+            --border: #E2E8F0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--secondary);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Utilidades */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+        .btn-outline { border: 2px solid var(--border); color: var(--secondary); background: white; }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* Header & Nav */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo span { color: var(--primary); }
+        
+        .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-gray); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .lang-toggle {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 4px;
+            display: flex;
+            gap: 4px;
+        }
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--text-gray);
+            transition: all 0.2s;
+        }
+        .lang-btn.active { background: var(--white); color: var(--primary); shadow: var(--shadow); }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; background: none; border: none; }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px 0;
+            background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 100%);
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .hero h1 span { color: var(--primary); }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+        .stat-item h3 { font-size: 2rem; color: var(--primary); font-weight: 800; }
+        .stat-item p { font-size: 0.9rem; color: var(--text-gray); }
+
+        /* Features / Services */
+        .services { padding: 100px 0; background: var(--white); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--primary); }
+        .service-icon { font-size: 2.5rem; margin-bottom: 20px; }
+        .service-card h3 { font-size: 1.25rem; margin-bottom: 10px; font-weight: 700; }
+        .service-card p { color: var(--text-gray); font-size: 0.95rem; }
+        .service-card ul { margin-top: 15px; padding-left: 20px; color: var(--text-gray); font-size: 0.9rem; }
+        .service-card ul li { margin-bottom: 8px; }
+
+        /* Benefits */
+        .benefits { padding: 100px 0; background: var(--bg-light); }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .benefit-card { text-align: center; padding: 20px; }
+        .benefit-number { font-size: 3rem; font-weight: 800; color: var(--primary); line-height: 1; }
+        .benefit-card h3 { margin: 15px 0 10px; font-weight: 700; }
+        .benefit-card p { color: var(--text-gray); font-size: 0.95rem; }
+
+        /* Pricing */
+        .pricing { padding: 100px 0; background: var(--white); }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+        .pricing-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);            padding: 40px 30px;
+            background: var(--white);
+            position: relative;
+            transition: all 0.3s;
+        }
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .price { font-size: 3rem; font-weight: 800; color: var(--secondary); }
+        .price span { font-size: 1rem; color: var(--text-gray); font-weight: 400; }
+        .setup-fee { font-size: 0.9rem; color: var(--text-gray); margin-bottom: 20px; }
+        .features-list { list-style: none; margin: 20px 0 30px; text-align: left; }
+        .features-list li { padding: 8px 0; border-bottom: 1px solid var(--bg-light); font-size: 0.95rem; color: var(--text-gray); }
+        .features-list li::before { content: "✓"; color: var(--primary); font-weight: bold; margin-right: 10px; }
+
+        /* FAQ */
+        .faq { padding: 100px 0; background: var(--bg-light); }
+        .faq-item { background: var(--white); border-radius: var(--radius); margin-bottom: 15px; overflow: hidden; border: 1px solid var(--border); }
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-gray);
+        }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 20px; }
+        .faq-item.active .faq-question { color: var(--primary); }
+        /* Footer */
+        footer { background: var(--secondary); color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-col a { display: block; color: #94A3B8; text-decoration: none; margin-bottom: 10px; transition: color 0.3s; }
+        .footer-col a:hover { color: white; }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid #334155; color: #64748B; font-size: 0.9rem; }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; position: absolute; top: 80px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .pricing-card.popular { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">DS <span>Engineering</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#servicios" data-i18n="nav_services">Servicios</a></li>
+                    <li><a href="#beneficios" data-i18n="nav_benefits">Beneficios</a></li>
+                    <li><a href="#precios" data-i18n="nav_pricing">Precios</a></li>
+                    <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+                    <li>
+                        <div class="lang-toggle">
+                            <button class="lang-btn active" onclick="setLanguage('es')">ES</button>
+                            <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+                        </div>
+                    </li>
+                    <li><a href="#contacto" class="btn btn-primary" data-i18n="nav_cta">Demo Gratis</a></li>
+                </ul>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1 data-i18n="hero_title">Automatiza tu <span>Burocracia</span> con Agentes de IA</h1>
+            <p data-i18n="hero_desc">Reduce costes operativos un 80%. Nuestros agentes AI gestionan myDATA, TAXISnet y EFKA 24/7, con cero errores y total cumplimiento GDPR.</p>
+            <div class="hero-buttons">                <a href="#contacto" class="btn btn-primary" data-i18n="hero_cta_1">Prueba Gratuita 2 Semanas</a>
+                <a href="#servicios" class="btn btn-outline" data-i18n="hero_cta_2">Ver Servicios</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>90%</h3>
+                    <p data-i18n="stat_1">Automatización</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p data-i18n="stat_2">Disponibilidad</p>
+                </div>
+                <div class="stat-item">
+                    <h3>0€</h3>
+                    <p data-i18n="stat_3">Errores Humanos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <h2 class="section-title" data-i18n="services_title">Nuestros Agentes Inteligentes</h2>
+            <p class="section-subtitle" data-i18n="services_subtitle">Sustituimos procesos manuales por agentes autónomos diseñados para la legislación griega.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏛️</div>
+                    <h3 data-i18n="srv_1_title">Agente myDATA & Facturación</h3>
+                    <p data-i18n="srv_1_desc">Emisión y presentación automática de facturas electrónicas a la AADE.</p>
+                    <ul>
+                        <li data-i18n="srv_1_li_1">Integración API REST con myDATA</li>
+                        <li data-i18n="srv_1_li_2">Cola offline para caídas del servidor</li>
+                        <li data-i18n="srv_1_li_3">Generación de PDF y envío por email</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3 data-i18n="srv_2_title">Agente TAXISnet & Impuestos</h3>
+                    <p data-i18n="srv_2_desc">Gestión automática de declaraciones de IVA (E1, E3) y formularios fiscales.</p>
+                    <ul>
+                        <li data-i18n="srv_2_li_1">Cálculo automático de IVA trimestral</li>
+                        <li data-i18n="srv_2_li_2">Pagos automáticos vía e-banking</li>
+                        <li data-i18n="srv_2_li_3">Alertas de plazos fiscales</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3 data-i18n="srv_3_title">Agente EFKA & Nóminas</h3>                    <p data-i18n="srv_3_desc">Automatización de cotizaciones a la seguridad social y procesamiento de nóminas.</p>
+                    <ul>
+                        <li data-i18n="srv_3_li_1">Cálculo de contribuciones EFKA</li>
+                        <li data-i18n="srv_3_li_2">Declaraciones automáticas E4/E8</li>
+                        <li data-i18n="srv_3_li_3">Gestión de empleados ERGANI</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚖️</div>
+                    <h3 data-i18n="srv_4_title">Agente Legal & GDPR</h3>
+                    <p data-i18n="srv_4_desc">Redacción de contratos y auditoría de cumplimiento de protección de datos.</p>
+                    <ul>
+                        <li data-i18n="srv_4_li_1">Contratos laborales conforme a ley griega</li>
+                        <li data-i18n="srv_4_li_2">Arquitectura de datos Two-Zone GDPR</li>
+                        <li data-i18n="srv_4_li_3">Auditoría de privacidad automática</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="beneficios" class="benefits">
+        <div class="container">
+            <h2 class="section-title" data-i18n="benefits_title">¿Por qué DS Engineering?</h2>
+            <p class="section-subtitle" data-i18n="benefits_subtitle">Tecnología punta combinada con experiencia local en burocracia griega.</p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-number">80%</div>
+                    <h3 data-i18n="ben_1_title">Ahorro de Costes</h3>
+                    <p data-i18n="ben_1_desc">Un agente de IA cuesta una fracción de un empleado administrativo, sin días festivos ni bajas.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-number">100%</div>
+                    <h3 data-i18n="ben_2_title">Cumplimiento Legal</h3>
+                    <p data-i18n="ben_2_desc">Arquitectura Two-Zone que mantiene datos sensibles en local (GDPR) y procesa lo demás en la nube segura.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-number">2 Sem.</div>
+                    <h3 data-i18n="ben_3_title">Implementación Rápida</h3>
+                    <p data-i18n="ben_3_desc">Configuración e integración con tus sistemas existentes en menos de 14 días.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="precios" class="pricing">
+        <div class="container">
+            <h2 class="section-title" data-i18n="pricing_title">Planes Transparentes</h2>            <p class="section-subtitle" data-i18n="pricing_subtitle">Elige el plan que se adapte a tu empresa. Sin costes ocultos.</p>
+            
+            <div class="pricing-grid">
+                <!-- Starter -->
+                <div class="pricing-card">
+                    <h3 data-i18n="plan_1_name">Starter</h3>
+                    <p style="color:var(--text-gray); margin-bottom:10px;" data-i18n="plan_1_desc">Para pequeñas empresas (1-10 empleados).</p>
+                    <div class="price">€300<span>/mes</span></div>
+                    <div class="setup-fee" data-i18n="plan_1_setup">Setup inicial: €1.500</div>
+                    <ul class="features-list">
+                        <li data-i18n="plan_1_f_1">3 Agentes Básicos</li>
+                        <li data-i18n="plan_1_f_2">Facturación myDATA</li>
+                        <li data-i18n="plan_1_f_3">Automatización de Email</li>
+                        <li data-i18n="plan_1_f_4">Notificaciones WhatsApp</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-outline" style="width:100%" data-i18n="btn_choose">Elegir Plan</a>
+                </div>
+
+                <!-- Growth -->
+                <div class="pricing-card popular">
+                    <div class="badge" data-i18n="badge_popular">Más Popular</div>
+                    <h3 data-i18n="plan_2_name">Growth</h3>
+                    <p style="color:var(--text-gray); margin-bottom:10px;" data-i18n="plan_2_desc">Para PYMES en crecimiento (10-50 empleados).</p>
+                    <div class="price">€800<span>/mes</span></div>
+                    <div class="setup-fee" data-i18n="plan_2_setup">Setup inicial: €5.000</div>
+                    <ul class="features-list">
+                        <li data-i18n="plan_2_f_1">8 Agentes Especializados</li>
+                        <li data-i18n="plan_2_f_2">Declaraciones TAXISnet & IVA</li>
+                        <li data-i18n="plan_2_f_3">Gestión EFKA y Nóminas</li>
+                        <li data-i18n="plan_2_f_4">Agente Legal & Contratos</li>
+                        <li data-i18n="plan_2_f_5">Soporte Dedicado 24/7</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-primary" style="width:100%" data-i18n="btn_choose">Elegir Plan</a>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="pricing-card">
+                    <h3 data-i18n="plan_3_name">Enterprise</h3>
+                    <p style="color:var(--text-gray); margin-bottom:10px;" data-i18n="plan_3_desc">Grandes corporaciones (+50 empleados).</p>
+                    <div class="price">€2.000<span>/mes</span></div>
+                    <div class="setup-fee" data-i18n="plan_3_setup">Setup inicial: €15.000</div>
+                    <ul class="features-list">
+                        <li data-i18n="plan_3_f_1">Agentes Ilimitados Personalizados</li>
+                        <li data-i18n="plan_3_f_2">Infraestructura Dedicada On-Premise</li>
+                        <li data-i18n="plan_3_f_3">Entrenamiento de Modelo Propio</li>
+                        <li data-i18n="plan_3_f_4">SLA 99.9% Uptime</li>
+                        <li data-i18n="plan_3_f_5">Auditoría de Seguridad ISO 27001</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-outline" style="width:100%" data-i18n="btn_contact">Contactar Ventas</a>
+                </div>            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <h2 class="section-title" data-i18n="faq_title">Preguntas Frecuentes</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)" data-i18n="faq_q_1">¿Es seguro enviar datos a un agente de IA?</div>
+                <div class="faq-answer">
+                    <p data-i18n="faq_a_1">Absolutamente. Utilizamos una arquitectura "Two-Zone". Los datos sensibles (AFM, contratos, nóminas) se procesan localmente en tu servidor (Zona 1) y nunca salen de tu infraestructura. Solo los datos no sensibles se procesan en la nube (Zona 2) con acuerdos DPA.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)" data-i18n="faq_q_2">¿Qué pasa si el portal de myDATA está caído?</div>
+                <div class="faq-answer">
+                    <p data-i18n="faq_a_2">Nuestros agentes tienen un sistema de "Cola Offline". Si el portal gubernamental no responde, la tarea se guarda localmente y se reintenta automáticamente cada 30 minutos hasta completarse con éxito.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)" data-i18n="faq_q_3">¿Necesito conocimientos técnicos para usarlo?</div>
+                <div class="faq-answer">
+                    <p data-i18n="faq_a_3">No. Nosotros nos encargamos de toda la configuración técnica. El usuario final interactúa con el sistema a través de interfaces sencillas como WhatsApp, Email o un panel de control web muy intuitivo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>DS Engineering</h4>
+                    <p style="color:#94A3B8; font-size:0.9rem;" data-i18n="footer_desc">Expertos en automatización de burocracia griega mediante Inteligencia Artificial. Atenas, Grecia.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_links_title">Enlaces</h4>
+                    <a href="#servicios" data-i18n="nav_services">Servicios</a>
+                    <a href="#precios" data-i18n="nav_pricing">Precios</a>
+                    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4 data-i18n="footer_contact_title">Contacto</h4>
+                    <a href="mailto:info@dsengineering.gr">info@dsengineering.gr</a>
+                    <a href="tel:+302101234567">+30 210 123 4567</a>
+                    <p style="color:#94A3B8; font-size:0.9rem; margin-top:10px;">Atenas, Grecia</p>
+                </div>
+            </div>            <div class="copyright">
+                &copy; 2024 DS Engineering IKE. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú Móvil
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // FAQ Accordion
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+
+        // Sistema de Traducción
+        const translations = {
+            es: {
+                nav_services: "Servicios",
+                nav_benefits: "Beneficios",
+                nav_pricing: "Precios",
+                nav_faq: "FAQ",
+                nav_cta: "Demo Gratis",
+                hero_title: "Automatiza tu <span>Burocracia</span> con Agentes de IA",
+                hero_desc: "Reduce costes operativos un 80%. Nuestros agentes AI gestionan myDATA, TAXISnet y EFKA 24/7, con cero errores y total cumplimiento GDPR.",
+                hero_cta_1: "Prueba Gratuita 2 Semanas",
+                hero_cta_2: "Ver Servicios",
+                stat_1: "Automatización",
+                stat_2: "Disponibilidad",
+                stat_3: "Errores Humanos",
+                services_title: "Nuestros Agentes Inteligentes",
+                services_subtitle: "Sustituimos procesos manuales por agentes autónomos diseñados para la legislación griega.",
+                srv_1_title: "Agente myDATA & Facturación",
+                srv_1_desc: "Emisión y presentación automática de facturas electrónicas a la AADE.",
+                srv_1_li_1: "Integración API REST con myDATA",
+                srv_1_li_2: "Cola offline para caídas del servidor",
+                srv_1_li_3: "Generación de PDF y envío por email",
+                srv_2_title: "Agente TAXISnet & Impuestos",
+                srv_2_desc: "Gestión automática de declaraciones de IVA (E1, E3) y formularios fiscales.",
+                srv_2_li_1: "Cálculo automático de IVA trimestral",
+                srv_2_li_2: "Pagos automáticos vía e-banking",
+                srv_2_li_3: "Alertas de plazos fiscales",
+                srv_3_title: "Agente EFKA & Nóminas",
+                srv_3_desc: "Automatización de cotizaciones a la seguridad social y procesamiento de nóminas.",
+                srv_3_li_1: "Cálculo de contribuciones EFKA",
+                srv_3_li_2: "Declaraciones automáticas E4/E8",
+                srv_3_li_3: "Gestión de empleados ERGANI",                srv_4_title: "Agente Legal & GDPR",
+                srv_4_desc: "Redacción de contratos y auditoría de cumplimiento de protección de datos.",
+                srv_4_li_1: "Contratos laborales conforme a ley griega",
+                srv_4_li_2: "Arquitectura de datos Two-Zone GDPR",
+                srv_4_li_3: "Auditoría de privacidad automática",
+                benefits_title: "¿Por qué DS Engineering?",
+                benefits_subtitle: "Tecnología punta combinada con experiencia local en burocracia griega.",
+                ben_1_title: "Ahorro de Costes",
+                ben_1_desc: "Un agente de IA cuesta una fracción de un empleado administrativo, sin días festivos ni bajas.",
+                ben_2_title: "Cumplimiento Legal",
+                ben_2_desc: "Arquitectura Two-Zone que mantiene datos sensibles en local (GDPR) y procesa lo demás en la nube segura.",
+                ben_3_title: "Implementación Rápida",
+                ben_3_desc: "Configuración e integración con tus sistemas existentes en menos de 14 días.",
+                pricing_title: "Planes Transparentes",
+                pricing_subtitle: "Elige el plan que se adapte a tu empresa. Sin costes ocultos.",
+                plan_1_name: "Starter",
+                plan_1_desc: "Para pequeñas empresas (1-10 empleados).",
+                plan_1_setup: "Setup inicial: €1.500",
+                plan_1_f_1: "3 Agentes Básicos",
+                plan_1_f_2: "Facturación myDATA",
+                plan_1_f_3: "Automatización de Email",
+                plan_1_f_4: "Notificaciones WhatsApp",
+                plan_2_name: "Growth",
+                plan_2_desc: "Para PYMES en crecimiento (10-50 empleados).",
+                plan_2_setup: "Setup inicial: €5.000",
+                plan_2_f_1: "8 Agentes Especializados",
+                plan_2_f_2: "Declaraciones TAXISnet & IVA",
+                plan_2_f_3: "Gestión EFKA y Nóminas",
+                plan_2_f_4: "Agente Legal & Contratos",
+                plan_2_f_5: "Soporte Dedicado 24/7",
+                plan_3_name: "Enterprise",
+                plan_3_desc: "Grandes corporaciones (+50 empleados).",
+                plan_3_setup: "Setup inicial: €15.000",
+                plan_3_f_1: "Agentes Ilimitados Personalizados",
+                plan_3_f_2: "Infraestructura Dedicada On-Premise",
+                plan_3_f_3: "Entrenamiento de Modelo Propio",
+                plan_3_f_4: "SLA 99.9% Uptime",
+                plan_3_f_5: "Auditoría de Seguridad ISO 27001",
+                btn_choose: "Elegir Plan",
+                btn_contact: "Contactar Ventas",
+                badge_popular: "Más Popular",
+                faq_title: "Preguntas Frecuentes",
+                faq_q_1: "¿Es seguro enviar datos a un agente de IA?",
+                faq_a_1: "Absolutamente. Utilizamos una arquitectura \"Two-Zone\". Los datos sensibles (AFM, contratos, nóminas) se procesan localmente en tu servidor (Zona 1) y nunca salen de tu infraestructura. Solo los datos no sensibles se procesan en la nube (Zona 2) con acuerdos DPA.",
+                faq_q_2: "¿Qué pasa si el portal de myDATA está caído?",
+                faq_a_2: "Nuestros agentes tienen un sistema de \"Cola Offline\". Si el portal gubernamental no responde, la tarea se guarda localmente y se reintenta automáticamente cada 30 minutos hasta completarse con éxito.",
+                faq_q_3: "¿Necesito conocimientos técnicos para usarlo?",
+                faq_a_3: "No. Nosotros nos encargamos de toda la configuración técnica. El usuario final interactúa con el sistema a través de interfaces sencillas como WhatsApp, Email o un panel de control web muy intuitivo.",
+                footer_desc: "Expertos en automatización de burocracia griega mediante Inteligencia Artificial. Atenas, Grecia.",
+                footer_links_title: "Enlaces",                footer_contact_title: "Contacto"
+            },
+            en: {
+                nav_services: "Services",
+                nav_benefits: "Benefits",
+                nav_pricing: "Pricing",
+                nav_faq: "FAQ",
+                nav_cta: "Free Demo",
+                hero_title: "Automate your <span>Bureaucracy</span> with AI Agents",
+                hero_desc: "Reduce operational costs by 80%. Our AI agents manage myDATA, TAXISnet, and EFKA 24/7, with zero errors and full GDPR compliance.",
+                hero_cta_1: "Free 2-Week Trial",
+                hero_cta_2: "View Services",
+                stat_1: "Automation",
+                stat_2: "Availability",
+                stat_3: "Human Errors",
+                services_title: "Our Smart Agents",
+                services_subtitle: "We replace manual processes with autonomous agents designed for Greek legislation.",
+                srv_1_title: "myDATA & Invoicing Agent",
+                srv_1_desc: "Automatic issuance and submission of electronic invoices to AADE.",
+                srv_1_li_1: "REST API Integration with myDATA",
+                srv_1_li_2: "Offline queue for server downtimes",
+                srv_1_li_3: "PDF generation and email sending",
+                srv_2_title: "TAXISnet & Tax Agent",
+                srv_2_desc: "Automatic management of VAT declarations (E1, E3) and tax forms.",
+                srv_2_li_1: "Automatic quarterly VAT calculation",
+                srv_2_li_2: "Automatic payments via e-banking",
+                srv_2_li_3: "Tax deadline alerts",
+                srv_3_title: "EFKA & Payroll Agent",
+                srv_3_desc: "Automation of social security contributions and payroll processing.",
+                srv_3_li_1: "EFKA contribution calculation",
+                srv_3_li_2: "Automatic E4/E8 declarations",
+                srv_3_li_3: "ERGANI employee management",
+                srv_4_title: "Legal & GDPR Agent",
+                srv_4_desc: "Contract drafting and data protection compliance auditing.",
+                srv_4_li_1: "Employment contracts per Greek law",
+                srv_4_li_2: "GDPR Two-Zone Data Architecture",
+                srv_4_li_3: "Automatic privacy auditing",
+                benefits_title: "Why DS Engineering?",
+                benefits_subtitle: "Cutting-edge technology combined with local experience in Greek bureaucracy.",
+                ben_1_title: "Cost Savings",
+                ben_1_desc: "An AI agent costs a fraction of an administrative employee, with no holidays or sick leaves.",
+                ben_2_title: "Legal Compliance",
+                ben_2_desc: "Two-Zone architecture that keeps sensitive data local (GDPR) and processes the rest in a secure cloud.",
+                ben_3_title: "Fast Implementation",
+                ben_3_desc: "Configuration and integration with your existing systems in less than 14 days.",
+                pricing_title: "Transparent Plans",
+                pricing_subtitle: "Choose the plan that fits your business. No hidden costs.",
+                plan_1_name: "Starter",
+                plan_1_desc: "For small businesses (1-10 employees).",
+                plan_1_setup: "Initial Setup: €1,500",                plan_1_f_1: "3 Basic Agents",
+                plan_1_f_2: "myDATA Invoicing",
+                plan_1_f_3: "Email Automation",
+                plan_1_f_4: "WhatsApp Notifications",
+                plan_2_name: "Growth",
+                plan_2_desc: "For growing SMEs (10-50 employees).",
+                plan_2_setup: "Initial Setup: €5,000",
+                plan_2_f_1: "8 Specialized Agents",
+                plan_2_f_2: "TAXISnet & VAT Declarations",
+                plan_2_f_3: "EFKA & Payroll Management",
+                plan_2_f_4: "Legal Agent & Contracts",
+                plan_2_f_5: "Dedicated 24/7 Support",
+                plan_3_name: "Enterprise",
+                plan_3_desc: "Large corporations (50+ employees).",
+                plan_3_setup: "Initial Setup: €15,000",
+                plan_3_f_1: "Unlimited Custom Agents",
+                plan_3_f_2: "Dedicated On-Premise Infrastructure",
+                plan_3_f_3: "Custom Model Training",
+                plan_3_f_4: "SLA 99.9% Uptime",
+                plan_3_f_5: "ISO 27001 Security Audit",
+                btn_choose: "Choose Plan",
+                btn_contact: "Contact Sales",
+                badge_popular: "Most Popular",
+                faq_title: "Frequently Asked Questions",
+                faq_q_1: "Is it safe to send data to an AI agent?",
+                faq_a_1: "Absolutely. We use a \"Two-Zone\" architecture. Sensitive data (AFM, contracts, payrolls) is processed locally on your server (Zone 1) and never leaves your infrastructure. Only non-sensitive data is processed in the cloud (Zone 2) with DPA agreements.",
+                faq_q_2: "What happens if the myDATA portal is down?",
+                faq_a_2: "Our agents have an \"Offline Queue\" system. If the government portal does not respond, the task is saved locally and automatically retried every 30 minutes until successfully completed.",
+                faq_q_3: "Do I need technical knowledge to use it?",
+                faq_a_3: "No. We handle all the technical configuration. The end user interacts with the system through simple interfaces like WhatsApp, Email, or a very intuitive web dashboard.",
+                footer_desc: "Experts in automating Greek bureaucracy through Artificial Intelligence. Athens, Greece.",
+                footer_links_title: "Links",
+                footer_contact_title: "Contact"
+            }
+        };
+
+        function setLanguage(lang) {
+            // Actualizar botones
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Actualizar textos
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = translations[lang][key];
+                    } else {
+                        el.innerHTML = translations[lang][key];                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
